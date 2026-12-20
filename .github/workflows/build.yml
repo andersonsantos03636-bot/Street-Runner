@@ -23,6 +23,7 @@ jobs:
           [rendering]
 
           renderer/rendering_method="mobile"
+          textures/vram_compression/import_etc2_astc=true
 
           [display]
 
@@ -83,6 +84,14 @@ jobs:
           keytool -genkeypair -keystore $GITHUB_WORKSPACE/debug.keystore -alias androiddebugkey \
             -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android \
             -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Diagnostico
+        run: |
+          echo "SDK=$ANDROID_HOME JAVA=$JAVA_HOME_17_X64"
+          ls $ANDROID_HOME/build-tools
+          ls ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable | head -20
+          cat ~/.config/godot/editor_settings-4.4.tres
+          ls -l $GITHUB_WORKSPACE/debug.keystore
 
       - name: Exportar APK
         env:
